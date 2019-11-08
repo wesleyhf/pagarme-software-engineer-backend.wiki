@@ -1,0 +1,3 @@
+# Menu
+
+- [Documentation](wiki/documentation)
