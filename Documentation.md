@@ -1,1 +1,72 @@
-# Title
+# Transactions
+
+### `[GET] /transactions`
+
+Returns a list of transactions.
+
+**Query Params**
+
+| Name | Type | Description | Example |
+|------|------|-------------|---------|
+| page | int | Which page you want  | `1` |
+
+**Response**
+
+```json
+{
+    "transactions": [
+        {
+            "id": 1,
+            "clientId": 1,
+            "description": "Lightsaber",
+            "value": 1540.9,
+            "paymentMethod": "credit",
+            "cardNumberLastDigits": 3083,
+            "cardHolderName": "Luke Skywalker",
+            "cardExpiry": "06/21",
+            "createdAt": "2019-11-08T08:31:43.294Z"
+        },
+    ]
+}
+```
+
+# Cash
+
+### `[GET] /cash/balance`
+
+Returns the client's balance.
+
+**Response**
+
+```json
+{
+    "balance": {
+        "receivable": 2927.71,
+        "available": 112.93
+    }
+}
+```
+
+### `[POST] /cash/in`
+
+Processing/create a transaction for a specific client.
+
+**Body Params**
+
+| Name | Type | Description | Example |
+|------|------|-------------|---------|
+| description | string | Transaction description | `"Lightsaber"`
+| value | float | Transaction value | `1540.90`
+| paymentMethod | paymentMethod | Payment methods | `"credit"`
+| cardNumber | string | Card Number | `"5115078914143083"`
+| cardHolderName | string | Card holder name | `"Luke Skywalker"`
+| cardExpiry | string | Card expiry date | `"06/21"`
+| cvv | integer | CVV | `404`
+
+**Response**
+
+```json
+{
+    "message": "Cash-in"
+}
+```
