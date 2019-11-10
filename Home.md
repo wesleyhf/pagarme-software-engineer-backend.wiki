@@ -1,3 +1,3 @@
 # Menu
 
-- [Documentation](documentation)
+- [API Documentation](api-documentation)
