@@ -1,3 +1,11 @@
+# Authentication
+
+All endpoints need an authentication, just set `clientId` key on [Request Header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers):
+
+```
+clientId:CLIENT_ID
+```
+
 # Transactions
 
 ### `[GET] /transactions`
