@@ -8,7 +8,8 @@ Returns a list of transactions.
 
 | Name | Type | Description | Example |
 |------|------|-------------|---------|
-| page | int | Which page you want  | `1` |
+| page | int | Page number  | `1` |
+| limit | int | Items per page  | `5` |
 
 **Response**
 
@@ -26,30 +27,14 @@ Returns a list of transactions.
             "cardExpiry": "06/21",
             "createdAt": "2019-11-08T08:31:43.294Z"
         },
+        ...
     ]
 }
 ```
 
-# Cash
+### `[POST] /transactions`
 
-### `[GET] /cash/balance`
-
-Returns the client's balance.
-
-**Response**
-
-```json
-{
-    "balance": {
-        "receivable": 2927.71,
-        "available": 112.93
-    }
-}
-```
-
-### `[POST] /cash/in`
-
-Processing/create a transaction for a specific client.
+Processing/create a transaction.
 
 **Body Params**
 
@@ -67,6 +52,33 @@ Processing/create a transaction for a specific client.
 
 ```json
 {
-    "message": "Cash-in"
+    "transaction": {
+        "id": 25,
+        "clientId": 1,
+        "description": "Lightsaber",
+        "value": 1540.9,
+        "paymentMethod": "credit",
+        "cardNumberLastDigits": 3083,
+        "cardHolderName": "Luke Skywalker",
+        "cardExpiry": "06/21",
+        "createdAt": "2019-11-10T04:34:50.694Z"
+    }
+}
+```
+
+# Balance
+
+### `[GET] /balance`
+
+Returns the client's balance.
+
+**Response**
+
+```json
+{
+    "balance": {
+        "receivable": 2927.71,
+        "available": 112.93
+    }
 }
 ```
